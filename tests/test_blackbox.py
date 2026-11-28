@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
 # SPDX-License-Identifier: GPL-2.0-only
 
 # name:    test_blackbox.py
@@ -62,7 +61,7 @@ def test_default_sort2file(prepare_input_file) -> None:
     subprocess.run(f"python {PRG} input_file.txt", shell=True, check=True)
 
     output_file = "input_file_sort.txt"
-    with open(output_file, mode="r", encoding="utf-8") as source:
+    with open(output_file, encoding="utf-8") as source:
         content = source.read()
 
     expected_content = r"""Structure [idcode]	Cluster No	Is Representative	record_number
@@ -121,7 +120,7 @@ def test_reverse_sort2file(prepare_input_file) -> None:
     subprocess.run(f"python {PRG} input_file.txt -r", shell=True, check=True)
 
     output_file = "input_file_sort.txt"
-    with open(output_file, mode="r", encoding="utf-8") as source:
+    with open(output_file, encoding="utf-8") as source:
         content = source.read()
 
     expected_content = r"""Structure [idcode]	Cluster No	Is Representative	record_number

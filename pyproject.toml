@@ -71,10 +71,11 @@ quote-style = "double"
 skip-magic-trailing-comma = false
 [tool.ruff.lint]
 select = [
-  "B", # flake8-bugbear
-  "E", # pycodestyle, errors
-  "F", # pyflakes
-  "I", # isort
+  "B",  # flake8-bugbear
+  "E",  # pycodestyle, errors
+  "F",  # pyflakes
+  "I",  # isort
+  "UP", # pyupgrade
 ]
 ignore = [
   "E501", # a line too long
