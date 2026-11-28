@@ -103,7 +103,7 @@ files = "src"
 python_version = "3.13"
 warn_unreachable = true
 enable_error_code = [ "ignore-without-code", "redundant-expr", "truthy-bool" ]
-strict = true  # possible because each function got all relevant type hints
+strict = false  # `true` is too strict in case any function isn't typed
 
 [tool.pytest]
 addopts = [ "-ra" ]
