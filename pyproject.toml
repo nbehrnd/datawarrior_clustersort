@@ -60,7 +60,7 @@ dev = [
 
 [tool.setuptools]
 [tool.setuptools.package-data]
-datawarrior_clustersort = [ "docs/README.md", "tests/*.dwar", "tests/*.txt" ]
+datawarrior_clustersort = [ "tests/*.dwar", "tests/*.txt" ]
 
 [tool.ruff]
 target-version = "py313"
