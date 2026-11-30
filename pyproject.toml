@@ -60,7 +60,7 @@ dev = [
 
 [tool.setuptools]
 [tool.setuptools.package-data]
-datawarrior_clustersort = [ "docs/README.md", "tests/*.dwar", "tests/*.txt" ]
+datawarrior_clustersort = [ "tests/*.dwar", "tests/*.txt" ]
 
 [tool.ruff]
 target-version = "py313"
@@ -71,10 +71,11 @@ quote-style = "double"
 skip-magic-trailing-comma = false
 [tool.ruff.lint]
 select = [
-  "B", # flake8-bugbear
-  "E", # pycodestyle, errors
-  "F", # pyflakes
-  "I", # isort
+  "B",  # flake8-bugbear
+  "E",  # pycodestyle, errors
+  "F",  # pyflakes
+  "I",  # isort
+  "UP", # pyupgrade
 ]
 ignore = [
   "E501", # a line too long
@@ -103,7 +104,7 @@ files = "src"
 python_version = "3.13"
 warn_unreachable = true
 enable_error_code = [ "ignore-without-code", "redundant-expr", "truthy-bool" ]
-strict = true  # possible because each function got all relevant type hints
+strict = false  # `true` is too strict in case any function isn't typed
 
 [tool.pytest]
 addopts = [ "-ra" ]

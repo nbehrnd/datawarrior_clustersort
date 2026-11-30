@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
 # SPDX-License-Identifier: GPL-2.0-only
 
 # name:    datawarrior_clustersort.py
@@ -30,7 +29,7 @@ import sys
 import tomllib
 from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
-from typing import Dict, List, Optional, TextIO, Tuple
+from typing import TextIO
 
 # Configure logging
 logging.basicConfig(
@@ -53,7 +52,7 @@ def read_version_from_pyproject() -> str:
         return str(information["project"]["version"])
 
 
-def get_args(arg_list: Optional[List[str]] = None) -> argparse.Namespace:
+def get_args(arg_list: list[str] | None = None) -> argparse.Namespace:
     """Collect the arguments from the command line."""
     parser = argparse.ArgumentParser(
         description="""Sort DataWarrior's cluster list based on the number of
@@ -104,7 +103,7 @@ def get_args(arg_list: Optional[List[str]] = None) -> argparse.Namespace:
     return args
 
 
-def file_reader(input_file: TextIO) -> Tuple[str, List[str], int]:
+def file_reader(input_file: TextIO) -> tuple[str, list[str], int]:
     """
     Access the data as provided by DataWarrior's .txt file.
 
@@ -146,7 +145,7 @@ def identify_cluster_column(headline: str) -> int:
     return old_cluster_label
 
 
-def read_dw_list(table_body: List[str], old_cluster_label: int) -> Dict[str, int]:
+def read_dw_list(table_body: list[str], old_cluster_label: int) -> dict[str, int]:
     """
     Query current cluster labels' popularity.
 
@@ -168,7 +167,7 @@ def read_dw_list(table_body: List[str], old_cluster_label: int) -> Dict[str, int
         dw_cluster_labels.append(cluster_label_on_molecule)
 
     # build and report a dictionary:
-    count: Dict[str, int] = {}
+    count: dict[str, int] = {}
     for label in dw_cluster_labels:
         count.setdefault(label, 0)
         count[label] = count[label] + 1
@@ -180,7 +179,7 @@ def read_dw_list(table_body: List[str], old_cluster_label: int) -> Dict[str, int
     return count
 
 
-def label_sorter(count: Dict[str, int], reversed_order: bool) -> Dict[str, int]:
+def label_sorter(count: dict[str, int], reversed_order: bool) -> dict[str, int]:
     """
     Relate DW assigned cluster labels with the new ones to be used.
 
@@ -210,8 +209,8 @@ def label_sorter(count: Dict[str, int], reversed_order: bool) -> Dict[str, int]:
 
 
 def update_cluster_labels(
-    table_body: List[str], old_cluster_label: int, label_dictionary: Dict[str, int]
-) -> List[str]:
+    table_body: list[str], old_cluster_label: int, label_dictionary: dict[str, int]
+) -> list[str]:
     """
     Update the molecules' labels by cluster popularity.
 
@@ -253,7 +252,7 @@ def sort_by_cluster_label(s: str) -> int:
     return int(s.split("\t")[1])
 
 
-def permanent_report(input_file: str, headline: str, listing: List[str]) -> str:
+def permanent_report(input_file: str, headline: str, listing: list[str]) -> str:
     """
     Rrovide a permanent record DW may access.
 
@@ -267,7 +266,7 @@ def permanent_report(input_file: str, headline: str, listing: List[str]) -> str:
     :rtype: str
     """
     stem_input_file = os.path.splitext(input_file)[0]
-    report_file = "".join([stem_input_file, str("_sort.txt")])
+    report_file = "".join([stem_input_file, "_sort.txt"])
 
     try:
         with open(report_file, encoding="utf-8", mode="w") as newfile:
@@ -281,7 +280,7 @@ def permanent_report(input_file: str, headline: str, listing: List[str]) -> str:
     return report_file
 
 
-def main(arg_list: Optional[List[str]] = None) -> None:
+def main(arg_list: list[str] | None = None) -> None:
     """Join the functions."""
     args = get_args(arg_list)
     headline, table_body, old_cluster_label = file_reader(args.file)
