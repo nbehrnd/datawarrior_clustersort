@@ -11,7 +11,7 @@ default:
 	@echo "Tap the tabulator key twice to display the options available."
 
 analysis_setup:
-	pip install coverage flake8 genbadge[all] pyclean pytest
+	pip install pytest coverage genbadge[tests,coverage] pyclean
 
 coverage_analysis:
 	coverage run --include=src/* -m pytest -v
