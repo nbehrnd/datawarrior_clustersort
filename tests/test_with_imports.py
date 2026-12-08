@@ -15,6 +15,7 @@ the import of a function of the main script are marked `imported`.
 
 import io
 import os
+import re
 import shlex
 
 import pytest
@@ -27,6 +28,7 @@ from app.datawarrior_clustersort import (
     main,
     permanent_report,
     read_dw_list,
+    read_version_from_pyproject,
     update_cluster_labels,
 )
 
@@ -234,3 +236,10 @@ def test_main(command, reverse, dummy_file):
     main(shlex.split("input_file.txt"))
     assert (reverse) is False
     os.remove("input_file_sort.txt")
+
+
+@pytest.mark.imported
+def test_read_version_from_pyproject():
+    """Check read-out to the pyproject.toml stored version."""
+    output = read_version_from_pyproject()
+    assert re.match(r"^\d\.\d\.\d$", output)

@@ -26,7 +26,7 @@ import logging
 import os
 import re
 import sys
-import tomllib
+
 from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
 from typing import TextIO
@@ -42,14 +42,7 @@ logging.basicConfig(
 
 def read_version_from_pyproject() -> str:
     """Retrieve version from package metadata or pyproject.toml."""
-    try:
-        return version("datawarrior_clustersort")
-    except PackageNotFoundError:
-        # Fallback for direct script execution
-        pyproject_path = Path(__file__).parent.parent.parent / "pyproject.toml"
-        with open(pyproject_path, "rb") as f:
-            information = tomllib.load(f)
-        return str(information["project"]["version"])
+    return version("datawarrior_clustersort")
 
 
 def get_args(arg_list: list[str] | None = None) -> argparse.Namespace:
