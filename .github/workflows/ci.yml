@@ -1,7 +1,7 @@
 name: ci.yml
 
 # name    : ci.yml
-# purpose : regularly run pytest and mypy on datawarrior_clustersort
+# purpose : the small ci of pre-commit hooks, ruff, mypy, and pytest
 
 on:
   push:
@@ -11,7 +11,7 @@ on:
   pull_request:
     branches:
       - main
-  workflow_dispatch:     # provide the manual trigger
+  workflow_dispatch:  # provide the manual trigger
 
 # prevent concurrency of workflows (rule GH102):
 concurrency:
@@ -19,7 +19,24 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  test_precommit:
+    runs-on: ubuntu-latest
+    env:
+      UV_PYTHON_PREFERENCE: only-managed  # use uv managed Python interpreters
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Setup uv and latest Python 3 known to uv
+        uses: astral-sh/setup-uv@v7
+        with:
+          python-version: "3"
+          enable-cache: true
+
+      - run: uv tool install pre-commit
+      - run: pre-commit run --all-files
+
   test_source:
+    needs: test_precommit
     runs-on: ubuntu-latest
     env:
       UV_PYTHON_PREFERENCE: only-managed
@@ -38,12 +55,13 @@ jobs:
       - run: uv run mypy
 
   test_work:
+    needs: test_source
     strategy:
       matrix:
         os: [macos-latest, ubuntu-latest, windows-latest]
     runs-on: ${{ matrix.os }}
     env:
-      UV_PYTHON_PREFERENCE: only-managed  # use uv managed Python interpreters
+      UV_PYTHON_PREFERENCE: only-managed
     steps:
       - uses: actions/checkout@v7
 
