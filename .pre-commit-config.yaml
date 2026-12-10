@@ -36,6 +36,15 @@ repos:
       - id: codespell
         name: codespell (cf. `[tool.codespell]`, or `.codespellrc`)
 
+  - repo: https://github.com/hukkin/mdformat
+    rev: 1.0.0
+    hooks:
+      - id: mdformat
+        args: ["--wrap=80"]  # Set to match rule MD013 of ruby-mdl/markdownlint.
+        # complementary plugins to mdformat
+        additional_dependencies:
+        - mdformat-gfm
+
   # with (at least some) relation to Python:
   - repo: https://github.com/astral-sh/ruff-pre-commit
     rev: v0.17.6
@@ -44,14 +53,6 @@ repos:
       args: ["--fix", "--show-fixes", "--exit-zero"]
     - id: ruff-format
       types_or: [python, markdown]
-
-  - repo: https://github.com/hukkin/mdformat
-    rev: 1.0.0
-    hooks:
-      - id: mdformat
-        # complementary plugins to mdformat
-        additional_dependencies:
-        - mdformat-gfm
 
   - repo: https://github.com/pre-commit/pygrep-hooks
     rev: v1.10.0
