@@ -26,7 +26,6 @@ import logging
 import os
 import re
 import sys
-
 from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
 from typing import TextIO
