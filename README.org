@@ -1,11 +1,10 @@
 #+SETUPFILE: https://fniessen.github.io/org-html-themes/org/theme-readtheorg.setup
-#+AUTHOR: Norwid Behrnd
 
 # name:    README.org
 # author:  nbehrnd@yahoo.com
 # license: GPL v2, 2022.
 # date:    [2022-04-22 Fri]
-# edit:    [2026-11-27 Fri]
+# edit:    [2026-12-10 Thu]
 
 [[./tests-badge.svg]]
 [[./coverage-badge.svg]]
@@ -24,7 +23,7 @@
   of Python 3.  All functionality is provided by the standard library,
   there are no additional dependencies:
 
-#+begin_src shell
+#+begin_src shell :results none
   datawarrior_clustersort.py [-h] [-r] file
 #+end_src
 
@@ -52,14 +51,15 @@
   the platform independent Python wheel on the release page) was
   processed by
 
-  #+begin_src bash :tangle no :results no
-python3 datawarrior_clustersort.py 100Random_Molecules.txt
+  #+begin_src shell :tangle no :results none
+    datawarrior_clustersort.py 100Random_Molecules.txt
   #+end_src
 
   to yield =100Random_Molecules_sort.txt= as newly assigned set.  As
   preview, the script briefly describes the distribution prior and
   after the sort to the CLI:
-  #+begin_src bash
+
+  #+begin_src shell :tangle no :results none
 DataWarrior's assignment of clusters:
 cluster:        1 molecules:       11
 cluster:        2 molecules:       28
@@ -87,7 +87,22 @@ cluster:       10 molecules:        1
 cluster:       11 molecules:        1
   #+end_src
 
-
   A running instance of DataWarrior was able to read the newly written
   file ~100Random_Molecules_sort.txt~ both by ~File -> Open~, as well
-  as by the short cut ~Ctrl + O~.
+  as by the short cut ~Ctrl + o~.
+
+* installation
+
+  After downloading the repository, enter the the root of the folder
+  on the CLI.  The recommended systemwide installation is either by
+  =uv=, or =pipx= by
+
+  #+begin_src shell :results none
+    uv tool install .
+    pipx install .
+    pip install .  # fallback
+  #+end_src
+
+  to provide =datawarrior-clustersort= as new command to the CLI.  In
+  absence of these third-party managers, an installation with Python
+  included =pip= equally is possible, too.
