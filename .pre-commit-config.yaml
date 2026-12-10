@@ -60,7 +60,7 @@ repos:
       - id: python-use-type-annotations
 
   - repo: https://github.com/tox-dev/pyproject-fmt
-    rev: "50e0f3aee9dc5747a5f173f79a7417403c18dda6"
+    rev: v2.31.2
     hooks:
       - id: pyproject-fmt
         args:
