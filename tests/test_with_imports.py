@@ -4,8 +4,6 @@
 # name:    test_datawarrior_clustersort.py
 # author:  nbehrnd@yahoo.com
 # license: GPL v2, 2025
-# date:    [2025-03-19 Wed]
-# edit:    [2026-06-17 Wed]
 
 """pytest script of datawarrior_clustersort.py
 

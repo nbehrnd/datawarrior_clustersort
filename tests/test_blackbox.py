@@ -4,14 +4,12 @@
 # name:    test_blackbox.py
 # author:  nbehrnd@yahoo.com
 # license: GPL v2, 2025
-# date:    [2025-03-19 Wed]
-# edit:    [2026-06-15 Mon]
 
 """External pytest checks by pytest on datawarrior_clustersort.py.
 
 Checks in this file probe the application as a whole from the outside
 (blackbox tests) marked by `blackbox`.  It is complemented by checks
-defined in file `test_with_imports.py` labelled by `imported`."""
+defined in file `test_with_imports.py` labeled by `imported`."""
 
 import os
 import subprocess
@@ -155,7 +153,7 @@ cluster:        2 molecules:        3
 cluster:        3 molecules:        4
 """
 
-    # account for different line endings (cf. analogue check above)
+    # account for different line endings (cf. analog check above)
     out = out.splitlines()
     expected_content = expected_content.splitlines()
 

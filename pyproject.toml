@@ -94,7 +94,8 @@ ignore = [
 ]
 
 [tool.codespell]
-skip = "*.dwar, *Molecules*.txt"
+builtin = "clear,rare,informal,code,names,en-GB_to_en-US"
+skip = "*.dwar, *Molecules*.txt, uv.lock"
 
 [tool.pyproject-fmt]
 max_supported_python = "3.15"
